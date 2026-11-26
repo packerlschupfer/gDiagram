@@ -1,7 +1,7 @@
 {
   "name": "gdiagram",
   "displayName": "gDiagram - PlantUML & Mermaid",
-  "description": "Native PlantUML and Mermaid diagram editor with live preview. No Java, no Node.js — 50 diagram types.",
+  "description": "Native PlantUML and Mermaid diagram editor with live preview. No Java, no Node.js — 62 diagram types.",
   "version": "0.1.0",
   "publisher": "packerlschupfer",
   "engines": {

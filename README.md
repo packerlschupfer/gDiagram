@@ -233,7 +233,9 @@ code --install-extension gdiagram-0.1.0.vsix
 
 - **Live preview** (`Ctrl+Shift+V`) — side-by-side SVG rendering with zoom, pan, and click-to-source
 - **Syntax highlighting** — TextMate grammars for PlantUML and Mermaid
-- **Snippets** — 94 snippets covering all 49 diagram types (`puml-*` and `mmd-*` prefixes)
+- **Snippets** — 94 snippets with `puml-*` and `mmd-*` prefixes. They cover the long-standing
+  types; the newest Mermaid ones (agentflow, cynefin, eventmodeling, info, ishikawa, railroad,
+  swimlane, treeView, usecase, venn, wardley) render but have no snippet yet
 - **Completions** — keyword completions per diagram type
 - **Hover** — documentation on hover for keywords
 - **Outline** — document symbols in the outline panel
@@ -258,7 +260,7 @@ Architecture diagrams (rendered by gDiagram itself) are in [`docs/architecture/`
 1. [Architecture Overview](docs/architecture/01_architecture_overview.puml) — layers, components, dependencies
 2. [Rendering Pipeline](docs/architecture/02_rendering_pipeline.puml) — source → parse → render → display flow
 3. [Class Hierarchy](docs/architecture/03_class_hierarchy.puml) — key class relationships
-4. [Diagram Types](docs/architecture/04_diagram_types.puml) — parser/AST/renderer triples for all 49 types
+4. [Diagram Types](docs/architecture/04_diagram_types.puml) — the parser/AST/renderer triple behind each diagram type
 5. [UI Interaction Flows](docs/architecture/05_ui_interaction.puml) — user action sequences
 
 ---

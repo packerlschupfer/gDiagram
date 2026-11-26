@@ -6,7 +6,7 @@ Native PlantUML and Mermaid diagram editor with live preview, powered by the `gd
 
 - Live preview with zoom, pan, and click-to-source navigation
 - Syntax highlighting for PlantUML and Mermaid
-- 50 diagram type templates with snippets
+- 62 diagram types rendered; 94 snippets covering the long-standing ones
 - Export to PNG, SVG, and PDF
 - Dark/light theme support following VS Code theme
 - No Java or Node.js runtime required
