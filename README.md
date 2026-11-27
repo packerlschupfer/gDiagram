@@ -133,12 +133,23 @@ This is enough to expand the full [C4-PlantUML](https://github.com/plantuml-stdl
 
 ### From Package
 
-Download the latest release from the [Releases](https://github.com/packerlschupfer/gDiagram/releases) page.
+Every release on the [Releases](https://github.com/packerlschupfer/gDiagram/releases) page ships
+three ready-to-run builds. `sha256sums.txt` accompanies them if you want to verify a download.
 
 ```bash
-# Debian/Ubuntu
-sudo dpkg -i gdiagram_*.deb
+# Debian/Ubuntu — the .deb
+sudo apt install ./gdiagram_*.deb
+
+# Any distro with flatpak — the bundle, no remote needed
+flatpak install gdiagram.flatpak
+
+# Any distro — the AppImage
+chmod +x gDiagram-*-x86_64.AppImage && ./gDiagram-*-x86_64.AppImage
 ```
+
+gDiagram is not on Flathub (see
+[#7](https://github.com/packerlschupfer/gDiagram/issues/7)); the flatpak above installs the same
+bundle directly.
 
 ### Building from Source
 
