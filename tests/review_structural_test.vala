@@ -841,6 +841,29 @@ void test_component_legend() {
     string top_dot = component_dot(top);
     assert(top_dot.contains("labelloc=t;") && top_dot.contains("labeljust=l;"));
 
+    // The legend cell needs padding with SLACK, because Graphviz sizes the cell with its
+    // own text measurement while librsvg draws the text ~1.7% wider - the two resolve
+    // "Sans" through different font stacks. Measured on a user's diagram: the widest line
+    // was measured 384.76pt and rendered ~391pt, which consumed the whole 7pt inset and
+    // left 0.56pt, so the final "." of the line sat ON the rounded frame.
+    //
+    // This asserts the ATTRIBUTE, not the rendered geometry, deliberately: the overflow
+    // depends on which fonts are installed, so a pixel assertion here would test the font
+    // stack (see CLAUDE.md, "Never assert an absolute pixel width in a test").
+    int pad = -1;
+    int at = dot.index_of("STYLE=\"rounded\"");
+    if (at >= 0) {
+        int pat = dot.index_of("CELLPADDING=\"", at);
+        if (pat >= 0) {
+            int vs = pat + "CELLPADDING=\"".length;
+            pad = int.parse(dot.substring(vs, dot.index_of("\"", vs) - vs));
+        }
+    }
+    if (pad < 8) {
+        printerr("legend CELLPADDING is %d; below 8 the text touches the frame on a long line\n", pad);
+        assert_not_reached();
+    }
+
     // No legend, no wrapper
     assert(!component_dot(parse_component("@startuml\n[A]\n@enduml")).contains("cluster_legend"));
 }

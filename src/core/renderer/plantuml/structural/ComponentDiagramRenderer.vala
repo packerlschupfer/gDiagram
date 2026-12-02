@@ -844,7 +844,15 @@ namespace GDiagram {
                     rows.append("<TR><TD ALIGN=\"LEFT\" BALIGN=\"LEFT\">%s</TD></TR>".printf(block.str));
                 }
             }
-            return "<TABLE BORDER=\"1\" CELLBORDER=\"0\" STYLE=\"rounded\" CELLSPACING=\"2\" CELLPADDING=\"4\" BGCOLOR=\"%s\" COLOR=\"%s\">%s</TABLE>".printf(
+            // CELLPADDING is 10, not the 4 it used to be, because Graphviz sizes this cell
+            // with ITS text measurement while librsvg DRAWS the text ~1.7% wider - the two
+            // resolve "Sans" through different font stacks. Measured on a real legend: the
+            // widest line was measured at 384.76pt (Pango agrees to 0.01) and rendered at
+            // ~391pt, which ate the whole 7pt inset (border 1 + spacing 2 + padding 4) and
+            // left 0.56pt between the last glyph and the rounded frame. It read as text
+            // touching the border, and that is what a user reported. The padding now has
+            // slack for a measurement discrepancy of a few percent on a long line.
+            return "<TABLE BORDER=\"1\" CELLBORDER=\"0\" STYLE=\"rounded\" CELLSPACING=\"2\" CELLPADDING=\"10\" BGCOLOR=\"%s\" COLOR=\"%s\">%s</TABLE>".printf(
                 fill, border, rows.str);
         }
 
