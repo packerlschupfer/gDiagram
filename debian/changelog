@@ -1,3 +1,18 @@
+gdiagram (0.1.9-1) unstable; urgency=medium
+
+  * Legend text no longer touches the rounded frame on a long line. Graphviz
+    sizes the legend cell with its own text measurement while librsvg draws the
+    string ~1.7% wider, which consumed the whole inset; the cell padding now
+    leaves slack for that. Applies to component and class diagram legends.
+  * The README documents the flatpak bundle and the AppImage, not only the
+    .deb, and uses `apt install ./file.deb` so dependencies resolve.
+  * Corrected the diagram-type count in the README, the VS Code extension and
+    the repository description: 62 (28 PlantUML + 34 Mermaid), not 49/50.
+  * The release build no longer reports a "-dirty" build id; a committed .pyc
+    was being removed by dh_clean before meson read `git describe`.
+
+ -- gDiagram Developers <packerlschupfer@github.com>  Wed, 02 Dec 2026 16:40:00 +0100
+
 gdiagram (0.1.8-1) unstable; urgency=medium
 
   * New `--check` mode: validates a diagram without writing a file, reporting
